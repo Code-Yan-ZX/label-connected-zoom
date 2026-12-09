@@ -1,0 +1,51 @@
+# ---- 大体积可再生成产物 ----
+*.npy
+*.npz
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.bin
+*.onnx
+*.parquet
+*.arrow
+*.feather
+
+# 数据集与图像源（体积大 / 有许可限制，不入库）
+data/
+datasets/
+assets/images/
+*.tar
+*.tar.gz
+*.zip
+*.part
+
+# ---- 运行产物（结构化结果入 results/，原始日志不入） ----
+*.log
+*.log.tmp
+logs/
+wandb/
+runs/
+.ipynb_checkpoints/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# ---- 中间态 / 锁 ----
+*.lock
+*.wal
+*.shm
+*.tmp
+
+# ---- 编辑器 / 系统 ----
+.vscode/
+.idea/
+.DS_Store
+
+# ---- 凭据（绝不入库） ----
+.env
+*.token
+credentials*
