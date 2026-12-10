@@ -3,7 +3,10 @@
 面向高分辨率 VLM 的**局部补清 + 标签连带绑定**方法：在 4K/8K 超高清、4K GUI 与多页密集文档上，
 让主动放大（Active Zoom / Thinking-with-Images）真正读对，而不只是读清楚。
 
-本仓库是**路线 B（方法论文）**的工作区。反共识审计与机制证据在同级
+本仓库是**路线 B（方法论文）**的工作区。2026-12-10 起，路线 A 的审计产物（canonical 表、
+图表、跨底座锚点与 4K 相变实验）迁入本仓库：[`results/canonical_tables/`](results/canonical_tables/README.md)、
+[`docs/audit/`](docs/audit/audit_readme_en.md)、[`figures/`](figures/README.md)、[`experiments/`](experiments/)；
+机制侧原始账本仍在同级
 [`vlm-low-budget-audit`](https://github.com/Code-Yan-ZX/vlm-low-budget-audit)（路线 A）。
 
 ## 问题：放大之后会"读错"，而不是"看不清"
@@ -19,6 +22,20 @@
 
 路线 A 的第 4、5 章机制实验正好量化了这两点：Known-ROI 存在可观空间，但自动化死于低清定位悖论，
 且补清之后出现字段串读。详见本仓库 [docs/MOTIVATION.md](docs/MOTIVATION.md)。
+
+## 已迁入的尺度证据（2026-12-10）
+
+- **4K GUI 相变（ScreenSpot-Pro，600 题冻结名册）**：整图升清 256→4,096 token 为 9.0%→50.3%，
+  2048 之后进入平台期（+2.8 pp / +1,104 ms）；而 256-token 全局 + 已知框局部补清在请求
+  512 token 即达 **95.2%（748 ms）**。这是 oracle 定位口径，自动定位仍未解决——正是
+  Label-Connected Crop 与绑定对齐要补的缺口。表：
+  [`results/canonical_tables/screenspot_resolution_phase.csv`](results/canonical_tables/screenspot_resolution_phase.csv)。
+- **跨底座锚点（Qwen3-VL-8B 三域全量）**：题面触发 +18% 仍稳定胜原生 R-res
+  （TextVQA +1.08 pp [+0.35, +1.80]，ChartQA +1.32 pp [+0.71, +1.97]）；
+  encode-then-prune 复现"Text 升 / Chart 降"并付出 +13.5% 壁钟。表：
+  [`results/canonical_tables/qwen3_three_domain_anchor.csv`](results/canonical_tables/qwen3_three_domain_anchor.csv)。
+- 完整审计叙事与其余五张表见 [`docs/audit/audit_readme_en.md`](docs/audit/audit_readme_en.md)
+  与 [`results/canonical_tables/README.md`](results/canonical_tables/README.md)。
 
 ## 方法（三个部件）
 

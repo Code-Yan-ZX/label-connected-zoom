@@ -1,0 +1,52 @@
+{
+  "name": "audit_backbone_qwen3vl8",
+  "frozen_on": "2026-12-10",
+  "purpose": "Frozen evaluation stack shared by the migrated audit anchors (2026-12-09) and the 4K GUI resolution-phase sweep (2026-12-10). Any backbone/protocol change is a new config file.",
+  "model": {
+    "id": "Qwen3-VL-8B-Instruct",
+    "snapshot": "/data/models/huggingface/hub/models--Qwen--Qwen3-VL-8B-Instruct/snapshots/0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+    "dtype": "bfloat16",
+    "attn_implementation": "sdpa",
+    "python": "/home/dell/miniconda3/envs/qwen3vl_clean/bin/python",
+    "transformers": "4.57.6",
+    "preprocess": {
+      "grid_factor_px": 32,
+      "pixels_per_visual_token": 1024,
+      "native_pixel_bounds": [65536, 16777216]
+    }
+  },
+  "metrics": {
+    "TextVQA_VAL": "vqa_score leave-one-annotator-out consensus over the ten original votes (pinned ms-vlmeval0.0.18)",
+    "ChartQA_TEST": "pinned relaxed accuracy (overall; human/augmented sub-splits reported separately)",
+    "RealWorldQA": "local exact matching with can_infer option/text fallback",
+    "scorer": "scripts/scoring/analyze_full.py::score_prediction",
+    "kit_sources": "/media/disk2/YZX/research/envs/hawk_cvpr2026/lib/python3.10/site-packages/vlmeval"
+  },
+  "frozen_inputs": {
+    "manifest_questions": 8265,
+    "manifest_sha_note": "Qwen_vl/outputs/rres_shallow_dense/run_20261124/data in the route-A checkout (AUDIT_REPO); sha recorded per run freeze.json",
+    "screenspot": {
+      "repo": "likaixin/ScreenSpot-Pro",
+      "revision": "210e78d3844251110bff86c95835ebd37a6930fa",
+      "local": "/media/disk2/YZX/LMUData/ScreenSpot-Pro",
+      "roster": "600 tasks by stable hash: 357 windows / 231 macos / 12 linux"
+    }
+  },
+  "timing_protocol": {
+    "harness": "end-to-end wall clock incl. image open, resize, processor, visual encoding, prefill, generation",
+    "fixed_generation": "16 tokens forced (ignore_eos) for cost panels; cap-1 for TTFT",
+    "repeats": "3 per item, per-item median then parent median/mean; descriptive only"
+  },
+  "contrast_inference": "paired percentile bootstrap over parent images, 10,000 draws, seeds recorded per run; descriptive, not multiplicity-adjusted",
+  "experiments": [
+    "experiments/20261209_qwen3_three_domain_anchor_prereg.md",
+    "experiments/20261209_qwen3_three_domain_anchor_amendment.md",
+    "experiments/20261209_screenspot_resolution_phase_prereg.md",
+    "experiments/20261210_screenspot_resolution_phase_amendment2.md",
+    "experiments/20261210_screenspot_resolution_phase_amendment3.md"
+  ],
+  "tables": [
+    "results/canonical_tables/qwen3_three_domain_anchor.json",
+    "results/canonical_tables/screenspot_resolution_phase.json"
+  ]
+}
